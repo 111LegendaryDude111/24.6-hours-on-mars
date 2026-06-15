@@ -1,0 +1,17 @@
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT:3000} {
+	root * /app/dist
+
+	encode gzip zstd
+	respond /health "ok" 200
+	try_files {path} /index.html
+	file_server
+
+	header {
+		X-Content-Type-Options nosniff
+	}
+}

@@ -1,0 +1,6 @@
+{
+  "name": "24.6 Hours on Mars",
+  "description": "A data-driven journey through one Martian sol, the Red Planet, and the machines exploring it.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
