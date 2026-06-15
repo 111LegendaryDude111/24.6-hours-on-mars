@@ -1,10 +1,10 @@
-## Run Locally
+## 24.6 Hours on Mars
 
-**Prerequisites:**  Node.js
+This project is an immersive data journey through one Martian sol: a way to feel Mars not as a distant red icon, but as a real world with its own time, geography, atmosphere, water history, machines, and future possibilities.
+
+Its ideological core is curiosity grounded in science. The app treats space exploration as a shared human archive: every rover image, mission, crater, and measurement becomes part of a larger story about how we learn to understand worlds beyond our own.
 
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Public link:
+
+https://246-hours-on-mars-production.up.railway.app/
