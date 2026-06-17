@@ -13,10 +13,10 @@ export function WaterComparison() {
   const [activeEra, setActiveEra] = useState<"ancient" | "modern">("modern");
 
   return (
-    <div className="bg-stone-950/40 border border-stone-800/80 rounded-2xl p-6 backdrop-blur-md">
+    <div className="bg-stone-950/40 border border-stone-800/80 rounded-2xl p-4 sm:p-6 backdrop-blur-md">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-4 border-b border-stone-800/40">
         <div>
-          <h3 className="text-xl font-bold text-stone-100 flex items-center gap-2">
+          <h3 className="text-lg sm:text-xl font-bold text-stone-100 flex items-center gap-2">
             <Droplet className="w-5 h-5 text-sky-400" />
             Planetary Metamorphosis
           </h3>
@@ -26,10 +26,10 @@ export function WaterComparison() {
         </div>
 
         {/* Tab triggers */}
-        <div className="flex items-center gap-1.5 bg-stone-900 border border-stone-800 rounded-lg p-1 text-xs font-mono">
+        <div className="flex w-full sm:w-auto flex-wrap items-center gap-1.5 bg-stone-900 border border-stone-800 rounded-lg p-1 text-xs font-mono">
           <button
             onClick={() => setActiveEra("ancient")}
-            className={`px-3 py-1.5 rounded-md transition-all ${
+            className={`min-h-11 flex-1 sm:flex-none px-3 py-2.5 rounded-md transition-all text-center leading-snug ${
               activeEra === "ancient"
                 ? "bg-sky-500/15 text-sky-400 font-bold border border-sky-500/20"
                 : "text-stone-400 hover:text-stone-200"
@@ -39,7 +39,7 @@ export function WaterComparison() {
           </button>
           <button
             onClick={() => setActiveEra("modern")}
-            className={`px-3 py-1.5 rounded-md transition-all ${
+            className={`min-h-11 flex-1 sm:flex-none px-3 py-2.5 rounded-md transition-all text-center leading-snug ${
               activeEra === "modern"
                 ? "bg-orange-500/15 text-orange-400 font-bold border border-orange-500/20"
                 : "text-stone-400 hover:text-stone-200"
@@ -51,7 +51,7 @@ export function WaterComparison() {
       </div>
 
       {/* Main visualization display */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-stretch">
         
         {/* Left Column: Visual description box */}
         <div className="lg:col-span-4 flex flex-col justify-between">
@@ -65,7 +65,7 @@ export function WaterComparison() {
                 transition={{ duration: 0.3 }}
                 className="space-y-4"
               >
-                <div className="p-3 bg-sky-950/20 border border-sky-500/20 rounded-lg inline-flex items-center gap-2 text-sky-400 text-xs font-mono lowercase">
+                <div className="p-3 bg-sky-950/20 border border-sky-500/20 rounded-lg inline-flex max-w-full items-center gap-2 text-sky-400 text-xs font-mono lowercase">
                   <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
                   Noachian Epoch (Warm & Wet)
                 </div>
@@ -75,7 +75,7 @@ export function WaterComparison() {
                 <p className="text-xs text-stone-300 leading-relaxed">
                   Billions of years ago, Mars was protected by a thick, greenhouse-trapped atmospheric canopy. Under this shield, safe surface pressure allowed stable liquid water oceans covering the northern lowlands, carving giant lake basins like Jezero crater, and feeding active river deltas.
                 </p>
-                <div className="text-xs text-sky-400 font-mono bg-sky-950/15 p-3 rounded-lg border border-sky-500/10">
+                <div className="text-xs text-sky-400 font-mono bg-sky-950/15 p-3 rounded-lg border border-sky-500/10 leading-relaxed break-words">
                   <strong>Atmospheric Shield:</strong> Active volcanic plumes replenished carbon dioxide, shielding the liquid water from boiling directly into space.
                 </div>
               </motion.div>
@@ -88,7 +88,7 @@ export function WaterComparison() {
                 transition={{ duration: 0.3 }}
                 className="space-y-4"
               >
-                <div className="p-3 bg-orange-950/20 border border-orange-500/20 rounded-lg inline-flex items-center gap-2 text-orange-400 text-xs font-mono lowercase">
+                <div className="p-3 bg-orange-950/20 border border-orange-500/20 rounded-lg inline-flex max-w-full items-center gap-2 text-orange-400 text-xs font-mono lowercase">
                   <span className="w-2 h-2 rounded-full bg-orange-400 animate-pulse" />
                   Amazonian Epoch (Hyper-Arid)
                 </div>
@@ -98,7 +98,7 @@ export function WaterComparison() {
                 <p className="text-xs text-stone-300 leading-relaxed">
                   As the core cooled, Mars lost its protective global magnetic field (magnetosphere). Direct solar wind stripped the atmosphere, collapsing surface pressures down to the triple-point of water (6.1 mbar). Today, liquid water boils instantly. Only subsurface permafrost and polar water-ice remain.
                 </p>
-                <div className="text-xs text-orange-400 font-mono bg-orange-950/15 p-3 rounded-lg border border-orange-500/10">
+                <div className="text-xs text-orange-400 font-mono bg-orange-950/15 p-3 rounded-lg border border-orange-500/10 leading-relaxed break-words">
                   <strong>The Sublimation Crisis:</strong> At 6.1 mbar, ice heated up does not melt—it skips the liquid phase and sublimates straight to vapor gas.
                 </div>
               </motion.div>
@@ -118,7 +118,7 @@ export function WaterComparison() {
         <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
           
           {/* Parameter card: Water existence */}
-          <div className="p-5 rounded-xl bg-stone-900/30 border border-stone-800/40 hover:border-stone-850 transition-colors flex flex-col justify-between">
+          <div className="p-4 sm:p-5 rounded-xl bg-stone-900/30 border border-stone-800/40 hover:border-stone-850 transition-colors flex flex-col justify-between">
             <div>
               <div className="flex justify-between items-center mb-3">
                 <span className="text-[10px] font-mono text-stone-500 uppercase tracking-widest font-semibold flex items-center gap-1.5">
@@ -137,7 +137,7 @@ export function WaterComparison() {
           </div>
 
           {/* Parameter card: Atmosphere */}
-          <div className="p-5 rounded-xl bg-stone-900/30 border border-stone-800/40 hover:border-stone-850 transition-colors flex flex-col justify-between">
+          <div className="p-4 sm:p-5 rounded-xl bg-stone-900/30 border border-stone-800/40 hover:border-stone-850 transition-colors flex flex-col justify-between">
             <div>
               <div className="flex justify-between items-center mb-3">
                 <span className="text-[10px] font-mono text-stone-500 uppercase tracking-widest font-semibold flex items-center gap-1.5">
@@ -156,7 +156,7 @@ export function WaterComparison() {
           </div>
 
           {/* Parameter card: Temperature ranges */}
-          <div className="p-5 rounded-xl bg-stone-900/30 border border-stone-800/40 hover:border-stone-850 transition-colors flex flex-col justify-between">
+          <div className="p-4 sm:p-5 rounded-xl bg-stone-900/30 border border-stone-800/40 hover:border-stone-850 transition-colors flex flex-col justify-between">
             <div>
               <div className="flex justify-between items-center mb-3">
                 <span className="text-[10px] font-mono text-stone-500 uppercase tracking-widest font-semibold flex items-center gap-1.5">
@@ -175,7 +175,7 @@ export function WaterComparison() {
           </div>
 
           {/* Parameter card: Habitation factors */}
-          <div className="p-5 rounded-xl bg-stone-900/30 border border-stone-800/40 hover:border-stone-850 transition-colors flex flex-col justify-between">
+          <div className="p-4 sm:p-5 rounded-xl bg-stone-900/30 border border-stone-800/40 hover:border-stone-850 transition-colors flex flex-col justify-between">
             <div>
               <div className="flex justify-between items-center mb-3">
                 <span className="text-[10px] font-mono text-stone-500 uppercase tracking-widest font-semibold flex items-center gap-1.5">

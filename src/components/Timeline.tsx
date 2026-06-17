@@ -24,12 +24,12 @@ export function Timeline() {
   });
 
   return (
-    <div className="bg-stone-950/40 border border-stone-800/80 rounded-2xl p-6 backdrop-blur-md">
+    <div className="bg-stone-950/40 border border-stone-800/80 rounded-2xl p-4 sm:p-6 backdrop-blur-md">
       
       {/* Controls */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-10 pb-5 border-b border-stone-800/60">
         <div>
-          <h3 className="text-xl font-bold text-stone-100 flex items-center gap-2">
+          <h3 className="text-lg sm:text-xl font-bold text-stone-100 flex items-center gap-2">
             <Orbit className="w-5 h-5 text-orange-500" />
             Vessels of Exploration
           </h3>
@@ -39,10 +39,10 @@ export function Timeline() {
         </div>
 
         {/* Status toggles */}
-        <div className="flex items-center gap-1.5 bg-stone-900 border border-stone-800 rounded-lg p-1 text-xs">
+        <div className="flex w-full sm:w-auto flex-wrap items-center gap-1.5 bg-stone-900 border border-stone-800 rounded-lg p-1 text-xs">
           <button
             onClick={() => setFilterActive(null)}
-            className={`px-3 py-1.5 rounded-md font-mono transition-all ${
+            className={`min-h-11 flex-1 sm:flex-none px-3 py-2.5 rounded-md font-mono transition-all text-center leading-snug ${
               filterActive === null ? "bg-stone-800 text-stone-100 font-bold" : "text-stone-400 hover:text-stone-200"
             }`}
           >
@@ -50,7 +50,7 @@ export function Timeline() {
           </button>
           <button
             onClick={() => setFilterActive(true)}
-            className={`px-3 py-1.5 rounded-md font-mono transition-all ${
+            className={`min-h-11 flex-1 sm:flex-none px-3 py-2.5 rounded-md font-mono transition-all text-center leading-snug ${
               filterActive === true ? "bg-orange-950/65 text-orange-400 font-bold border border-orange-500/20" : "text-stone-400 hover:text-stone-200"
             }`}
           >
@@ -58,7 +58,7 @@ export function Timeline() {
           </button>
           <button
             onClick={() => setFilterActive(false)}
-            className={`px-3 py-1.5 rounded-md font-mono transition-all ${
+            className={`min-h-11 flex-1 sm:flex-none px-3 py-2.5 rounded-md font-mono transition-all text-center leading-snug ${
               filterActive === false ? "bg-stone-800/50 text-stone-400 transition-colors" : "text-stone-400 hover:text-stone-200"
             }`}
           >
@@ -68,7 +68,7 @@ export function Timeline() {
       </div>
 
       {/* Vertical Timeline Structure */}
-      <div className="relative pl-6 md:pl-10 border-l border-stone-800/90 ml-2 py-4 max-h-[430px] overflow-y-auto pr-3 scrollbar-thin scrollbar-thumb-stone-800 scrollbar-track-transparent">
+      <div className="relative pl-5 md:pl-10 border-l border-stone-800/90 ml-1 md:ml-2 py-4 max-h-[430px] overflow-y-auto pr-1 sm:pr-3 scrollbar-thin scrollbar-thumb-stone-800 scrollbar-track-transparent">
         <AnimatePresence mode="popLayout">
           {filteredMissions.map((mission: MarsMission, index: number) => {
             const isExpanded = expandedMissionId === mission.id;
@@ -96,7 +96,7 @@ export function Timeline() {
                 {/* Main Card Content */}
                 <div 
                   onClick={() => toggleMission(mission.id)}
-                  className={`p-5 rounded-xl border transition-all cursor-pointer select-none ${
+                  className={`p-4 sm:p-5 rounded-xl border transition-all cursor-pointer select-none ${
                     isExpanded 
                       ? "bg-stone-900/40 border-orange-500/30 shadow-[0_5px_15px_rgba(0,0,0,0.3)]" 
                       : "bg-stone-900/10 border-stone-800/60 hover:bg-stone-900/25 hover:border-stone-800"
@@ -104,7 +104,7 @@ export function Timeline() {
                 >
                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                     <div>
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex flex-wrap items-center gap-2.5">
                         <h4 className="text-base font-bold text-stone-100 tracking-tight flex items-center gap-2">
                           {mission.name}
                         </h4>
@@ -116,7 +116,7 @@ export function Timeline() {
                           {mission.status}
                         </span>
                       </div>
-                      <div className="flex items-center gap-3 text-xs text-stone-500 font-mono mt-1">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-500 font-mono mt-1">
                         <span>{mission.agency}</span>
                         <span>•</span>
                         <span>{mission.type}</span>
@@ -125,7 +125,7 @@ export function Timeline() {
                       </div>
                     </div>
                     
-                    <span className="text-[10px] font-mono text-stone-500 bg-stone-950/40 px-2 py-1 rounded border border-stone-800/40 self-stretch sm:self-center flex items-center justify-center">
+                    <span className="text-[10px] font-mono text-stone-500 bg-stone-950/40 px-2 py-1 rounded border border-stone-800/40 self-stretch sm:self-center flex items-center justify-center leading-relaxed break-words">
                       Launch: {mission.launchDate}
                     </span>
                   </div>
@@ -172,23 +172,23 @@ export function Timeline() {
                           {/* Right Panel: Technical and telemetry markers */}
                           <div className="bg-stone-950/40 rounded-lg p-3.5 border border-stone-850/40 flex flex-col justify-between">
                             <div className="space-y-2.5 mb-4">
-                              <div className="flex justify-between items-center text-[11px]">
+                              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 text-[11px]">
                                 <span className="text-stone-500 font-mono">Telemetry Status:</span>
-                                <span className={`font-mono font-medium ${isActive ? "text-orange-400" : "text-stone-400"}`}>
+                                <span className={`font-mono font-medium sm:text-right break-words ${isActive ? "text-orange-400" : "text-stone-400"}`}>
                                   {isActive ? "Telemetry Link Connected" : "Completed / De-commissioned"}
                                 </span>
                               </div>
-                              <div className="flex justify-between items-center text-[11px]">
+                              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 text-[11px]">
                                 <span className="text-stone-500 font-mono">Launch Window:</span>
-                                <span className="text-stone-300 font-mono">{mission.launchDate}</span>
+                                <span className="text-stone-300 font-mono sm:text-right break-words">{mission.launchDate}</span>
                               </div>
-                              <div className="flex justify-between items-center text-[11px]">
+                              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 text-[11px]">
                                 <span className="text-stone-500 font-mono">Arrival Window:</span>
-                                <span className="text-stone-300 font-mono">{mission.marsArrivalDate}</span>
+                                <span className="text-stone-300 font-mono sm:text-right break-words">{mission.marsArrivalDate}</span>
                               </div>
-                              <div className="flex justify-between items-center text-[11px]">
+                              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 text-[11px]">
                                 <span className="text-stone-500 font-mono">Exploration Stat:</span>
-                                <span className="text-orange-300 font-mono font-semibold">{mission.fact.value}</span>
+                                <span className="text-orange-300 font-mono font-semibold sm:text-right break-words">{mission.fact.value}</span>
                               </div>
                             </div>
 

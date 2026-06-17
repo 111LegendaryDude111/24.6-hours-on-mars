@@ -117,10 +117,10 @@ export function SolClock() {
   const earthAngle = (earthDecimal / 24) * 360;
 
   return (
-    <div className="bg-stone-950/70 border border-stone-800 rounded-2xl p-6 backdrop-blur-md">
+    <div className="bg-stone-950/70 border border-stone-800 rounded-2xl p-4 sm:p-6 backdrop-blur-md">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
         <div>
-          <h3 className="text-xl font-bold text-stone-100 flex items-center gap-2">
+          <h3 className="text-lg sm:text-xl font-bold text-stone-100 flex items-center gap-2">
             <Clock className="w-5 h-5 text-orange-500 animate-pulse" />
             Active Sol Simulator
           </h3>
@@ -128,10 +128,10 @@ export function SolClock() {
             Understand how 24.6 Hours on Mars shapes solar light, sky coloration, and extreme temperature variations.
           </p>
         </div>
-        <div className="flex items-center gap-2 bg-stone-900 border border-stone-800 rounded-lg p-1">
+        <div className="flex w-full sm:w-auto flex-wrap items-center gap-2 bg-stone-900 border border-stone-800 rounded-lg p-1">
           <button
             onClick={() => setIsPlaying(false)}
-            className={`px-3 py-1.5 rounded-md text-xs font-mono font-medium transition-colors flex items-center gap-1 ${
+            className={`min-h-11 flex flex-1 sm:flex-none items-center justify-center gap-1 px-3 py-2.5 rounded-md text-xs font-mono font-medium transition-colors ${
               !isPlaying ? "bg-orange-500/20 text-orange-400 border border-orange-500/30" : "text-stone-400 hover:text-stone-200"
             }`}
           >
@@ -139,7 +139,7 @@ export function SolClock() {
           </button>
           <button
             onClick={() => setIsPlaying(true)}
-            className={`px-3 py-1.5 rounded-md text-xs font-mono font-medium transition-colors flex items-center gap-1 ${
+            className={`min-h-11 flex flex-1 sm:flex-none items-center justify-center gap-1 px-3 py-2.5 rounded-md text-xs font-mono font-medium transition-colors ${
               isPlaying ? "bg-orange-500/10 text-orange-400 border border-orange-500/20" : "text-stone-400 hover:text-stone-200"
             }`}
           >
@@ -149,11 +149,11 @@ export function SolClock() {
       </div>
 
       {/* Grid: Clock circles & Simulated Env Card */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-stretch">
         
         {/* Left column: Circular dual progress tracks representing Sol vs Day */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-center p-4 bg-stone-900/30 rounded-xl border border-stone-800/40">
-          <div className="relative w-64 h-64 flex items-center justify-center select-none">
+        <div className="lg:col-span-5 flex flex-col items-center justify-center p-3 sm:p-4 bg-stone-900/30 rounded-xl border border-stone-800/40">
+          <div className="relative w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center select-none">
             {/* Background decorative outer track */}
             <div className="absolute w-full h-full rounded-full border-4 border-stone-900/50" />
             
@@ -205,11 +205,11 @@ export function SolClock() {
             </svg>
 
             {/* Inner text indicators */}
-            <div className="text-center z-10 p-4 bg-stone-950/80 rounded-full w-40 h-40 flex flex-col justify-center border border-stone-800 shadow-xl">
+            <div className="text-center z-10 p-4 bg-stone-950/80 rounded-full w-36 h-36 sm:w-40 sm:h-40 flex flex-col justify-center border border-stone-800 shadow-xl">
               <span className="font-mono text-[9px] tracking-widest text-orange-500 uppercase font-bold">
                 Martian Sol
               </span>
-              <span className="text-xl font-bold font-sans tracking-tight text-stone-100 my-0.5">
+              <span className="text-lg sm:text-xl font-bold font-sans tracking-tight text-stone-100 my-0.5">
                 {formatSolTime(solTime)}
               </span>
               <div className="h-[1px] w-12 bg-stone-800 mx-auto my-1.5" />
@@ -239,7 +239,7 @@ export function SolClock() {
             </div>
           </div>
 
-          <div className="flex gap-6 mt-5">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-5">
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block" />
               <span className="text-[10px] font-mono text-stone-400">Mars Sol (24.6h)</span>
@@ -255,13 +255,13 @@ export function SolClock() {
         <div className="lg:col-span-7 flex flex-col justify-between">
           
           {/* Simulated Atmospheric Window */}
-          <div className={`p-5 rounded-xl border border-stone-800 transition-all duration-700 ${currentSky.bg} h-44 flex flex-col justify-between relative overflow-hidden group`}>
+          <div className={`p-4 sm:p-5 rounded-xl border border-stone-800 transition-all duration-700 ${currentSky.bg} min-h-44 flex flex-col justify-between relative overflow-hidden group`}>
             {/* Visual Sky Gradient box at top right */}
             <div className={`absolute top-0 right-0 w-1/3 h-full opacity-45 pointer-events-none blur-3xl transition-all duration-700 ${currentSky.skyStyle} z-0`} />
 
             <div className="z-10">
-              <div className="flex justify-between items-start">
-                <span className="text-[10px] font-mono bg-stone-950/60 text-orange-400/90 px-2 py-0.5 rounded border border-orange-500/10 uppercase tracking-widest font-semibold flex items-center gap-1">
+              <div className="flex flex-col sm:flex-row justify-between items-start gap-2">
+                <span className="text-[10px] font-mono bg-stone-950/60 text-orange-400/90 px-2 py-0.5 rounded border border-orange-500/10 uppercase tracking-widest font-semibold flex items-center gap-1 leading-relaxed">
                   <Activity className="w-3 h-3 text-orange-500" />
                   Live Atmospheric Sim
                 </span>
@@ -279,7 +279,7 @@ export function SolClock() {
             </div>
 
             {/* Simulated environmental stats */}
-            <div className="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-stone-800/60 z-10">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-4 pt-3 border-t border-stone-800/60 z-10">
               <div>
                 <span className="text-[9px] font-mono text-stone-500 uppercase block">Blue Scattering</span>
                 <span className="text-xs font-mono font-semibold text-stone-200">{currentSky.bluePercent}% intensity</span>
@@ -298,8 +298,8 @@ export function SolClock() {
           </div>
 
           {/* Time scrubber slider */}
-          <div className="mt-5 p-4 bg-stone-900/20 border border-stone-800/40 rounded-xl">
-            <div className="flex justify-between text-xs font-mono text-stone-400 mb-2">
+          <div className="mt-5 p-3 sm:p-4 bg-stone-900/20 border border-stone-800/40 rounded-xl">
+            <div className="flex flex-wrap justify-between gap-2 text-xs font-mono text-stone-400 mb-2">
               <span className="flex items-center gap-1"><Sunrise className="w-3.5 h-3.5 text-stone-500" /> Dawn (06:00)</span>
               <span className="flex items-center gap-1"><Sun className="w-3.5 h-3.5 text-orange-500" /> Solar Noon (12:33)</span>
               <span className="flex items-center gap-1"><Sunset className="w-3.5 h-3.5 text-indigo-400" /> Blue Sunset (18:50)</span>
@@ -318,7 +318,7 @@ export function SolClock() {
               className="w-full accent-orange-500 cursor-pointer h-2 bg-stone-800 rounded-lg outline-hidden appearance-none focus:ring-1 focus:ring-orange-500"
             />
 
-            <div className="flex justify-between font-mono text-[10px] text-stone-500 mt-2">
+            <div className="flex flex-wrap justify-between gap-2 font-mono text-[10px] text-stone-500 mt-2">
               <span>00.00 SOL START</span>
               <span className="text-orange-400 font-semibold bg-orange-950/20 px-1.5 rounded">{solTime.toFixed(1)} SOL HOURS</span>
               <span>24.66 SOL CONCLUDED</span>

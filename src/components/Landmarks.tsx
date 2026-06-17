@@ -15,10 +15,10 @@ export function Landmarks() {
   const activeLandmark = LANDMARKS.find((lm) => lm.id === selectedLandmarkId) || LANDMARKS[0];
 
   return (
-    <div className="bg-stone-950/40 border border-stone-800/80 rounded-2xl p-6 backdrop-blur-md">
+    <div className="bg-stone-950/40 border border-stone-800/80 rounded-2xl p-4 sm:p-6 backdrop-blur-md">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
-          <h3 className="text-xl font-bold text-stone-100 flex items-center gap-2">
+          <h3 className="text-lg sm:text-xl font-bold text-stone-100 flex items-center gap-2">
             <Layers className="w-5 h-5 text-orange-500" />
             Topographic Landmarks
           </h3>
@@ -26,12 +26,12 @@ export function Landmarks() {
             Analyzing extreme physical architecture: massive volcanic peaks, colossal gashes, and prehistoric deltas.
           </p>
         </div>
-        <div className="text-[10px] font-mono text-stone-500 uppercase tracking-widest bg-stone-900 border border-stone-800 px-3 py-1 rounded-md flex items-center gap-1">
+        <div className="max-w-full text-[10px] font-mono text-stone-500 uppercase tracking-widest bg-stone-900 border border-stone-800 px-3 py-1 rounded-md flex items-center gap-1 leading-relaxed break-words">
           <Compass className="w-3 h-3 text-orange-500" /> Coordinates Loaded
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8">
         
         {/* Left Side: Landmark selector list (scannable menu) */}
         <div className="lg:col-span-4 flex flex-col gap-3">
@@ -45,7 +45,7 @@ export function Landmarks() {
                 <button
                   key={lm.id}
                   onClick={() => setSelectedLandmarkId(lm.id)}
-                  className={`flex-shrink-0 lg:flex-shrink text-left p-4 rounded-xl border transition-all duration-300 ${
+                  className={`min-h-20 w-64 max-w-[82vw] flex-shrink-0 lg:w-auto lg:max-w-none lg:flex-shrink text-left p-4 rounded-xl border transition-all duration-300 ${
                     works
                       ? "bg-stone-900/55 border-orange-500/40 text-stone-100 shadow-md"
                       : "bg-stone-900/10 border-stone-800/60 text-stone-400 hover:bg-stone-900/20 hover:text-stone-300"
@@ -68,7 +68,7 @@ export function Landmarks() {
         </div>
 
         {/* Right Side: Detailed visual explorer feed */}
-        <div className="lg:col-span-8 bg-stone-900/25 border border-stone-800/50 rounded-xl p-5 md:p-6 flex flex-col justify-between">
+        <div className="lg:col-span-8 bg-stone-900/25 border border-stone-800/50 rounded-xl p-4 sm:p-5 md:p-6 flex flex-col justify-between">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeLandmark.id}
@@ -88,7 +88,7 @@ export function Landmarks() {
                     {activeLandmark.subtitle}
                   </p>
                 </div>
-                <div className="bg-stone-950/60 border border-stone-800/40 px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold text-stone-300">
+                <div className="bg-stone-950/60 border border-stone-800/40 px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold text-stone-300 leading-relaxed break-words">
                   {activeLandmark.elevationOrSize}
                 </div>
               </div>
@@ -113,7 +113,7 @@ export function Landmarks() {
           <div className="mt-8 pt-4 border-t border-stone-800/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <MapPin className="w-3.5 h-3.5 text-stone-500" />
-              <span className="font-mono text-[10px] text-stone-500 uppercase">
+              <span className="font-mono text-[10px] text-stone-500 uppercase break-words [overflow-wrap:anywhere]">
                 Location Coordinates: {activeLandmark.coordinates}
               </span>
             </div>

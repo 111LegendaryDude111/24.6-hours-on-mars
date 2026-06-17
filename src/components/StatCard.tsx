@@ -17,7 +17,7 @@ interface StatCardProps {
 export function StatCard({ label, stat, index = 0 }: StatCardProps) {
   return (
     <motion.div
-      className="relative flex flex-col justify-between p-6 bg-stone-900/40 rounded-xl border border-stone-800/60 backdrop-blur-md overflow-hidden group hover:border-orange-500/35 transition-all duration-500"
+      className="relative flex flex-col justify-between p-4 sm:p-6 bg-stone-900/40 rounded-xl border border-stone-800/60 backdrop-blur-md overflow-hidden group hover:border-orange-500/35 transition-all duration-500"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
@@ -31,8 +31,8 @@ export function StatCard({ label, stat, index = 0 }: StatCardProps) {
         <span className="font-mono text-xs uppercase tracking-widest text-stone-500 block mb-2">
           {label}
         </span>
-        <div className="flex items-baseline gap-1.5 mb-3">
-          <span className="text-3xl md:text-4xl font-black text-stone-100 tracking-tight font-sans">
+        <div className="flex flex-wrap items-baseline gap-1.5 mb-3">
+          <span className="min-w-0 break-words text-2xl sm:text-3xl md:text-4xl font-black text-stone-100 tracking-tight font-sans">
             {stat.value}
           </span>
           {stat.unit && (

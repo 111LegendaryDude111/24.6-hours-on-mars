@@ -67,7 +67,7 @@ export function SectionTransition({
     upcoming: {
       opacity: 0,
       y: -120, // wait above
-      scale: 1.08, // slightly expanded
+      scale: 1.0,
       filter: "blur(5px)",
       pointerEvents: "none" as const,
       transition: {
@@ -99,7 +99,7 @@ export function SectionTransition({
   return (
     <motion.div
       id={id + "-container"}
-      className={`w-full min-h-screen flex flex-col justify-center py-16 md:py-24 relative ${className}`}
+      className={`w-full min-h-[100svh] lg:min-h-screen flex flex-col justify-center py-14 md:py-24 relative overflow-x-hidden ${className}`}
       variants={prefersReducedMotion ? reducedVariants : variants}
       animate={state}
       initial={state === "active" ? "active" : state === "past" ? "past" : "upcoming"}

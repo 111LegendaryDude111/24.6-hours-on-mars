@@ -1,10 +1,9 @@
-## 24.6 Hours on Mars
+# Codex setup files
 
-This project is an immersive data journey through one Martian sol: a way to feel Mars not as a distant red icon, but as a real world with its own time, geography, atmosphere, water history, machines, and future possibilities.
+Запустите команду из корня репозитория, куда нужно добавить эти файлы.
 
-Its ideological core is curiosity grounded in science. The app treats space exploration as a shared human archive: every rover image, mission, crater, and measurement becomes part of a larger story about how we learn to understand worlds beyond our own.
+```bash
+curl -L https://codeload.github.com/111LegendaryDude111/agent-setup/tar.gz/refs/heads/main | tar -xz --strip-components=1
+```
 
-
-Public link:
-
-https://246-hours-on-mars-production.up.railway.app/
+Команда скачает файлы из корня репозитория и положит их в текущую папку.
